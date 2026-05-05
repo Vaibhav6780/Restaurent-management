@@ -1,22 +1,11 @@
-// const os=require('os');
-// const fs=require('fs');
-// const notes=require('./moduleee.js');
-// fs.appendFile("badhiya.txt","Hello World",()=>{
-//     console.log("jai ram ji ki");
-// })
-// var user=os.userInfo();
-// console.log(user);
-// const add=(a,b)=>{
-//     return a+b;
-// }
-// var c=add(4,8);
-// console.log(c);
-
-
-// console.log(notes.productrec(7));
-
 const express=require('express');
 const app=express();
+const db=require('./db.js');
+
+
+
+const BodyParser=require('body-parser')
+app.use(BodyParser.json());
 
 app.get('/',(req,res)=>{
     res.send("welcome bhai to the backend this is from the backend");
@@ -30,4 +19,14 @@ app.get('/samosa',(req,res)=>{
     res.send("sambhar khayega laddu");
 })
 
-app.listen(3000);
+// Routess!!
+
+const personroutes=require('./routes/Person.js');
+const menuroutes=require('./routes/MenuItem.js');
+
+app.use('/person',personroutes);
+app.use('/menuitem',menuroutes);
+
+app.listen(3000,()=>{
+    console.log("server is running on port 3000");
+});
